@@ -364,7 +364,7 @@ export class LanguageServerManager {
         return platform === 'win32' ? 'opencl-language-server.exe' : 'opencl-language-server';
     }
 
-    private getAssetName(platform: NodeJS.Platform = os.platform(), arch: NodeJS.Architecture = os.arch()): string {
+    private getAssetName(platform: NodeJS.Platform = os.platform(), arch: NodeJS.Architecture = os.arch() as NodeJS.Architecture): string {
         const supportedArch = ARCH_MAP[arch];
         if (!supportedArch || !PLATFORM_MAP.includes(platform)) {
             throw new Error(`Unsupported platform/architecture: ${platform}/${arch}`);

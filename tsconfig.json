@@ -3,7 +3,7 @@
         "target": "es2022",
         "module": "commonjs",
         "removeComments": true,
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "outDir": "./client/out",
         "lib": [
             "es2022"
@@ -12,7 +12,8 @@
         "rootDir": "./"
     },
     "exclude": [
-        "node_modules"
+        "node_modules",
+        "client/out"
     ],
     "references": [
 		{ "path": "./client" }

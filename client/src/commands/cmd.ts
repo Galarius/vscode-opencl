@@ -1,18 +1,19 @@
 'use strict';
 
 import * as vscode from 'vscode';
-var exec = require('child-process-promise').exec;
+import * as cp from 'child_process';
 
 export function execute(command: string): Promise<Buffer> {
-    console.log(`[OpenCL] Executing command: {command}`);
-    return exec(command, {}).then(function(result): Buffer {
-        return result.stdout;
-    }).fail(function(error) {
-        console.error(error);
-        let msg = "[Error: " + error.code + "] " + error.stderr;
-        vscode.window.showErrorMessage(msg)
-        return error
-    }).progress(function(childProcess) {
-        console.log("Command: " + command + " running...");
+    console.log(`[OpenCL] Executing command: ${command}`);
+    return new Promise((resolve) => {
+        cp.exec(command, (error, stdout, stderr) => {
+            if (error) {
+                console.error(error);
+                vscode.window.showErrorMessage(`[Error: ${error.code}] ${stderr}`);
+                resolve(error as any);
+                return;
+            }
+            resolve(stdout as any);
+        });
     });
 }

@@ -10,18 +10,14 @@
 		"url": "https://github.com/Galarius/vscode-opencl"
 	},
 	"engines": {
-		"vscode": "^1.76.0"
+		"vscode": "^1.101.0"
 	},
 	"dependencies": {
-		"@hapi/hoek": "^11.0.7",
-		"child-process-promise": "^2.2.1",
-		"fflate": "^0.8.3",
-		"querystringify": "^2.2.0",
-		"tar": "^7.5.21",
+		"fflate": "^0.8.4",
+		"tar": "^8.2.1",
 		"vscode-languageclient": "^8.1.0"
 	},
 	"devDependencies": {
-		"@types/tar": "^6.1.13",
-		"@types/vscode": "^1.76.0"
+		"@types/vscode": "~1.101.0"
 	}
 }
