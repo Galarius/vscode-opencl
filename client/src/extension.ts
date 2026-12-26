@@ -4,7 +4,6 @@
 import os from 'os';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import * as formatter from "./providers/formatter";
 import { LanguageClient, State } from 'vscode-languageclient/node';
 
 import { OPECL_LANGUAGE_ID, CONFIG_OPECL_SERVER_PATH } from './modules/common'
@@ -225,10 +224,6 @@ function registerFeatures(context: vscode.ExtensionContext) {
     context.subscriptions.push(vscode.languages.registerHoverProvider(OPECL_LANGUAGE_ID, signatureHelpProvider));
     context.subscriptions.push(vscode.languages.registerHoverProvider({ language: "c", scheme: "file" }, signatureHelpProvider));
     context.subscriptions.push(vscode.languages.registerHoverProvider({ language: "cpp", scheme: "file" }, signatureHelpProvider));
-
-    // Formating
-    let formattingProvider = new formatter.OpenCLDocumentFormattingEditProvider();
-    context.subscriptions.push(vscode.languages.registerDocumentFormattingEditProvider(OPECL_LANGUAGE_ID, formattingProvider));
 
     // Tasks
     let workspaces = vscode.workspace.workspaceFolders;

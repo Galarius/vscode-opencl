@@ -10,6 +10,7 @@ import {
     TransportKind
 } from 'vscode-languageclient/node';
 
+import { getFormattingSetting, resolveConfigurationValue } from './formatting';
 import { LanguageServerManager } from './manager';
 
 async function CreateLanguageClient(
@@ -37,12 +38,25 @@ async function CreateLanguageClient(
         outputChannel: channel,
         outputChannelName: 'OpenCL Language Server',
         traceOutputChannel: channel,
-        revealOutputChannelOn: RevealOutputChannelOn.Never,
+        revealOutputChannelOn: RevealOutputChannelOn.Error,
         initializationOptions: {
             configuration: {
                 buildOptions: configuration.get('buildOptions', []),
                 deviceID: configuration.get('deviceID', 0),
-                maxNumberOfProblems: configuration.get('maxNumberOfProblems', 127)
+                maxNumberOfProblems: configuration.get('maxNumberOfProblems', 127),
+                formattingStyle: getFormattingSetting('formattingStyle'),
+                formattingFallbackStyle: getFormattingSetting('formattingFallbackStyle')
+            }
+        },
+        middleware: {
+            workspace: {
+                // The server asks for the settings again after they change
+                configuration: async (params, token, next) => {
+                    const values = await next(params, token);
+                    return Array.isArray(values)
+                        ? values.map((value, i) => resolveConfigurationValue(params.items[i].section, value))
+                        : values;
+                }
             }
         },
         initializationFailedHandler: error => {

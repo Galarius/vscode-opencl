@@ -10,7 +10,7 @@ This extension adds [OpenCL C/C++](https://en.wikipedia.org/wiki/OpenCL) languag
 - Go to Declaration / Definition ¹
 - Built-in OpenCL API Reference
 - Code Snippets
-- Kernel Formatting
+- Kernel Formatting (document and selection)
 - OpenCL C/C++ Syntax Highlighting
 - OpenCL Compute Kernel Support (`*.cl`, `*.ocl`)
 - Offline Kernel Compilation
@@ -31,7 +31,7 @@ This extension adds [OpenCL C/C++](https://en.wikipedia.org/wiki/OpenCL) languag
 
     (*On macOS `openclc` is preinstalled at `/System/Library/Frameworks/OpenCL.framework/Libraries/openclc`*)
 
-3. **Kernel Formatting** feature requires [`clang-format`](https://clang.llvm.org/docs/ClangFormat.html). By default, the extension searches for the utility inside [ms-vscode.cpptools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension.
+3. **Kernel Formatting** is provided by the OpenCL Language Server. The style is read from a `.clang-format` file. Without one, the Visual Studio style is used. Both can be changed with the `OpenCL.server.formattingStyle` and `OpenCL.server.formattingFallbackStyle` settings. If these are not set and the [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) is installed, its `C_Cpp.clang_format_style` and `C_Cpp.clang_format_fallbackStyle` settings are used.
 
 4. Install the extension following instructions in [INSTALL.md](https://github.com/Galarius/vscode-opencl/blob/master/INSTALL.md).
 
@@ -45,7 +45,7 @@ This extension adds [OpenCL C/C++](https://en.wikipedia.org/wiki/OpenCL) languag
 
 | Setting | Description | Default |
 | ------- | ----------- | ------- |
-| `OpenCL.server.enable` | Enables the OpenCL Language Server. Disabling this turns off Kernel Diagnostics, Code Completion, Go to Declaration / Definition and OpenCL Devices Information. | `true` |
+| `OpenCL.server.enable` | Enables the OpenCL Language Server. Disabling this turns off Kernel Diagnostics, Code Completion, Kernel Formatting, Go to Declaration / Definition and OpenCL Devices Information. | `true` |
 | `OpenCL.server.path` | Path to a local OpenCL language server binary. When set, the extension skips automatic download and uses this binary directly. The binary must be [compatible](https://github.com/Galarius/opencl-language-server/releases) with the extension version. Use the **OpenCL: Register Local Language Server** command to set this safely - the extension registers the binary to perform integrity checks later. | `""` |
 | **Kernel Diagnostics** | | |
 | `OpenCL.server.buildOptions` | Build options passed when building the program. See the list of [supported options](https://www.khronos.org/registry/OpenCL/sdk/1.2/docs/man/xhtml/clBuildProgram.html). | `[]` |
@@ -55,7 +55,8 @@ This extension adds [OpenCL C/C++](https://en.wikipedia.org/wiki/OpenCL) languag
 | **OpenCL Devices Information** | | |
 | `OpenCL.explorer.localizedProperties` | Display localized property names in the explorer view. Disable to show raw OpenCL property names instead. | `true` |
 | **Kernel Formatting** | | |
-| `OpenCL.formatting.name` | Formatting utility to use. Defaults to `clang-format` from the [ms-vscode.cpptools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension. Specify an absolute path to use a different version. | `"clang-format"` |
+| `OpenCL.server.formattingStyle` | Same values as the `-style` option of `clang-format`, or `Visual Studio`. | `"file"` |
+| `OpenCL.server.formattingFallbackStyle` | Style used when there is no `.clang-format` file. | `"Visual Studio"` |
  
 
 ---
