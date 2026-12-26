@@ -1,5 +1,24 @@
 # OpenCL for Visual Studio Code Change Log
 
+## Version 0.11.0: December 26, 2026
+
+Kernel formatting moved to [opencl-language-server](https://github.com/Galarius/opencl-language-server/releases/tag/0.9.0) 0.9.0.  
+The server update also fixes wrong positions on lines with non-ASCII text and OpenCL headers that sometimes failed to open.
+
+- **Format Selection** is now supported ([#18](https://github.com/Galarius/vscode-opencl/issues/18))
+- A separate `clang-format` utility and the `ms-vscode.cpptools` extension are no longer required
+- Replaced the `OpenCL.formatting.name` setting with `OpenCL.server.formattingStyle` and `OpenCL.server.formattingFallbackStyle`
+- The `C_Cpp.clang_format_style` and `C_Cpp.clang_format_fallbackStyle` settings are still used when the C/C++ extension is installed and the settings above are not set
+- Formatting requires the language server to be enabled
+- The `Visual Studio` style now follows the C/C++ extension more closely, which changes how C++ namespaces and access modifiers are formatted
+
+Security:
+
+- Updated `tar`, which unpacks the downloaded language server, to 8.2.1 to address path traversal and denial of service vulnerabilities
+- Removed `child-process-promise`, which depended on a vulnerable version of `cross-spawn`
+- Updated `semver` to address a regular expression denial of service vulnerability
+- Removed unused packages
+
 ## Version 0.10.2: November 17, 2026
 
 Dependencies have been updated to address potential vulnerabilities.
