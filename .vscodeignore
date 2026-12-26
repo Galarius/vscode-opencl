@@ -15,3 +15,9 @@ bin/.gitignore
 scripts/.gitignore
 scripts/*.o
 coverage/
+DEV.md
+images/vscode-opencl-*.png
+snippets/*.md
+TASKS.md
+INSTALL.md
+TROUBLESHOOTING.md
