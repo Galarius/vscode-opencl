@@ -9,8 +9,8 @@ This extension adds [OpenCL C/C++](https://en.wikipedia.org/wiki/OpenCL) languag
 - OpenCL Devices Information ¹
 - Go to Declaration / Definition ¹
 - Built-in OpenCL API Reference
+- Kernel Formatting (document and selection) ¹
 - Code Snippets
-- Kernel Formatting (document and selection)
 - OpenCL C/C++ Syntax Highlighting
 - OpenCL Compute Kernel Support (`*.cl`, `*.ocl`)
 - Offline Kernel Compilation
