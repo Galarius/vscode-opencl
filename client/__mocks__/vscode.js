@@ -6,6 +6,9 @@ const vscode = {
     workspace: {
         getConfiguration: jest.fn().mockReturnValue(null)
     },
+    extensions: {
+        getExtension: jest.fn()
+    },
     window: {
         withProgress: jest.fn((_opts, task) => task({ report: jest.fn() })),
         showInformationMessage: jest.fn(),

@@ -3,7 +3,7 @@
   "displayName": "OpenCL",
   "description": "OpenCL for Visual Studio Code",
   "version": "0.10.2",
-  "serverVersion": "0.8.0",
+  "serverVersion": "0.9.0",
   "publisher": "galarius",
   "icon": "images/OpenCL_128x.png",
   "author": {
@@ -146,11 +146,6 @@
       "type": "object",
       "title": "OpenCL",
       "properties": {
-        "OpenCL.formatting.name": {
-          "type": "string",
-          "default": "clang-format",
-          "description": "Default formatting utility is 'clang-format', which is shipped with 'ms-vscode.cpptools' extension. Specify an absolute path to use another version of 'clang-format'."
-        },
         "OpenCL.explorer.localizedProperties": {
           "type": "boolean",
           "default": true,
@@ -176,6 +171,16 @@
           "type": "number",
           "default": 127,
           "description": "Controls the maximum number of problems produced by the server."
+        },
+        "OpenCL.server.formattingStyle": {
+          "type": "string",
+          "default": "file",
+          "markdownDescription": "Kernel formatting style. Accepts the values of the [`-style`](https://clang.llvm.org/docs/ClangFormat.html) option of `clang-format`, or `Visual Studio`. `file` reads the `.clang-format` file. When not set, `C_Cpp.clang_format_style` is used if the C/C++ extension is installed."
+        },
+        "OpenCL.server.formattingFallbackStyle": {
+          "type": "string",
+          "default": "Visual Studio",
+          "markdownDescription": "Style used when `#OpenCL.server.formattingStyle#` is `file` and there is no `.clang-format` file: `LLVM`, `Google`, `Chromium`, `Mozilla`, `WebKit`, `Visual Studio` or `none`. When not set, `C_Cpp.clang_format_fallbackStyle` is used if the C/C++ extension is installed."
         },
         "opencl.trace.server": {
           "scope": "window",
